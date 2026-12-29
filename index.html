@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="gallery-container">
+        
+        <!-- Image 1 -->
+        <div class="card reveal">
+            <img src="images/1.jpg" alt="" loading="lazy">
+        </div>
+
+        <!-- Image 2 -->
+        <div class="card reveal">
+            <img src="images/2.jpg" alt="" loading="lazy">
+        </div>
+
+        <!-- Image 3 -->
+        <div class="card reveal">
+            <img src="images/3.jpg" alt="" loading="lazy">
+        </div>
+
+        <!-- Image 4 -->
+        <div class="card reveal">
+            <img src="images/4.jpg" alt="" loading="lazy">
+        </div>
+
+        <!-- Image 5 -->
+        <div class="card reveal">
+            <img src="images/5.jpg" alt="" loading="lazy">
+        </div>
+
+        <!-- Image 6 -->
+        <div class="card reveal">
+            <img src="images/6.jpg" alt="" loading="lazy">
+        </div>
+
+        <!-- Image 7 -->
+        <div class="card reveal">
+            <img src="images/7.jpg" alt="" loading="lazy">
+        </div>
+
+        <!-- Image 8 -->
+        <div class="card reveal">
+            <img src="images/8.jpg" alt="" loading="lazy">
+        </div>
+
+        <!-- Image 9 -->
+        <div class="card reveal">
+            <img src="images/9.jpg" alt="" loading="lazy">
+        </div>
+
+        <!-- Image 10 -->
+        <div class="card reveal">
+            <img src="images/10.jpg" alt="" loading="lazy">
+        </div>
+
+        <!-- Aap aur images add karne ke liye bas upar wala block copy-paste karein -->
+
+    </main>
+
+    <script>
+        const cards = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, {
+            threshold: 0.5 // Jab image aadhi screen par aaye
+        });
+
+        cards.forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>
