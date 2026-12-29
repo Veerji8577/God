@@ -3,16 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery</title>
+    <title>The God's World</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Google Font for Sundar Heading -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Header Style (The God's World) */
+        .site-header {
+            text-align: center;
+            padding: 35px 20px 20px;
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+            animation: fadeInDown 1s ease;
+        }
+
+        .site-header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: #d97706; /* Saffron/Golden touch */
+            letter-spacing: 1.5px;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 5px rgba(217, 119, 6, 0.15);
+        }
+
+        .site-header p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: #888;
+            letter-spacing: 0.5px;
+        }
+
+        /* Heading Animation */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile me heading ka size thoda chhota */
+        @media (max-width: 650px) {
+            .site-header {
+                padding: 25px 15px 15px;
+            }
+            .site-header h1 {
+                font-size: 1.6rem;
+            }
+            .site-header p {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
+    <!-- Upar Website Ka Naam -->
+    <header class="site-header">
+        <h1>The God's World</h1>
+        <p>🙏 Divya Darshan 🙏</p>
+    </header>
+
+    <!-- Images Gallery -->
     <main class="gallery-container">
         
         <!-- 1. God Photo -->
         <div class="card reveal">
-            <img src="Images/God.jpg" alt="" loading="lazy">
+            <img src="Images/God.jpg" alt="Bhagwan Photo" loading="lazy">
         </div>
 
         <!-- 2. Screenshot 1 -->
@@ -57,6 +121,7 @@
 
     </main>
 
+    <!-- Scroll Animation Script -->
     <script>
         const cards = document.querySelectorAll('.reveal');
 
@@ -75,4 +140,4 @@
         cards.forEach(card => observer.observe(card));
     </script>
 </body>
-</html> 
+</html>
