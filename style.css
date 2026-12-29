@@ -1,0 +1,91 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* =========================
+   MASONRY GRID (Laptop: 5)
+   ========================= */
+.gallery-container {
+    column-count: 5;
+    column-gap: 16px;
+    padding: 20px;
+    max-width: 1800px;
+    margin: 0 auto;
+}
+
+.card {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
+                box-shadow 0.5s ease;
+    will-change: transform;
+}
+
+/* Image kaisi bhi badi ho, fit ho jayegi */
+.card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.card:hover img {
+    transform: scale(1.04);
+}
+
+/* =========================
+   SCROLL ANIMATION (Lift up)
+   ========================= */
+.card.reveal {
+    opacity: 0.6;
+    transform: translateY(25px);
+}
+
+.card.reveal.active {
+    opacity: 1;
+    transform: translateY(-15px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* =========================
+   RESPONSIVE BREAKPOINTS
+   ========================= */
+@media (max-width: 1400px) {
+    .gallery-container { column-count: 4; }
+}
+
+@media (max-width: 1100px) {
+    .gallery-container { column-count: 3; }
+}
+
+/* Mobile: Bilkul Screenshot Jaisa 2-Column */
+@media (max-width: 650px) {
+    .gallery-container {
+        column-count: 2;
+        column-gap: 10px;
+        padding: 10px;
+    }
+
+    .card {
+        margin-bottom: 10px;
+        border-radius: 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .card.reveal.active {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    }
+}
