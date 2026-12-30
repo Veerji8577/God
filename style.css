@@ -1,91 +1,448 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-    background-color: #ffffff;
-    overflow-x: hidden;
+  background: #050b20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
 }
 
-/* =========================
-   MASONRY GRID (Laptop: 5)
-   ========================= */
-.gallery-container {
-    column-count: 5;
-    column-gap: 16px;
-    padding: 20px;
-    max-width: 1800px;
-    margin: 0 auto;
+/* Main Mobile App Container */
+.app-wrapper {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #0f2561 0%, #1c3d85 22%, #2c2b70 55%, #131d46 85%, #0b132e 100%);
+  color: #ffffff;
+  padding-bottom: 105px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.85);
 }
 
-.card {
-    break-inside: avoid;
-    margin-bottom: 16px;
-    border-radius: 18px;
-    overflow: hidden;
-    background: #fff;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
-                box-shadow 0.5s ease;
-    will-change: transform;
+/* Ambient Lotus/Forest Glow Overlay */
+.ambient-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255, 105, 180, 0.35) 0%, transparent 25%),
+    radial-gradient(circle at 92% 22%, rgba(255, 160, 90, 0.28) 0%, transparent 28%),
+    radial-gradient(circle at 10% 48%, rgba(255, 110, 180, 0.28) 0%, transparent 22%),
+    radial-gradient(circle at 88% 68%, rgba(255, 130, 170, 0.32) 0%, transparent 26%),
+    radial-gradient(circle at 15% 92%, rgba(255, 105, 160, 0.35) 0%, transparent 25%);
 }
 
-/* Image kaisi bhi badi ho, fit ho jayegi */
-.card img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-    transition: transform 0.6s ease;
+/* ================= HERO SECTION ================= */
+.hero-section {
+  position: relative;
+  z-index: 2;
+  height: 245px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 10px 14px 8px;
+  overflow: hidden;
 }
 
-.card:hover img {
-    transform: scale(1.04);
+.hero-krishna-art {
+  position: absolute;
+  left: -12px;
+  top: 0;
+  width: 58%;
+  height: 100%;
+  z-index: 1;
 }
 
-/* =========================
-   SCROLL ANIMATION (Lift up)
-   ========================= */
-.card.reveal {
-    opacity: 0.6;
-    transform: translateY(25px);
+.hero-krishna-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-bottom-right-radius: 48%;
+  filter: drop-shadow(0 0 22px rgba(255, 185, 90, 0.65));
+  mask-image: linear-gradient(to right, #000 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 68%, transparent 100%);
 }
 
-.card.reveal.active {
-    opacity: 1;
-    transform: translateY(-15px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+.hero-brand {
+  margin-left: auto;
+  width: 54%;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding-top: 38px;
 }
 
-/* =========================
-   RESPONSIVE BREAKPOINTS
-   ========================= */
-@media (max-width: 1400px) {
-    .gallery-container { column-count: 4; }
+.moon-glow {
+  position: absolute;
+  top: 8px;
+  left: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #d8e6ff 60%, transparent 100%);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.9);
+  opacity: 0.9;
 }
 
-@media (max-width: 1100px) {
-    .gallery-container { column-count: 3; }
+.brand-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 31px;
+  font-weight: 800;
+  line-height: 1.02;
+  color: #ffe699;
+  text-shadow:
+    0 2px 0 #9e6108,
+    0 0 14px rgba(255, 200, 70, 0.95),
+    0 4px 12px rgba(0, 0, 0, 0.85);
+  position: relative;
 }
 
-/* Mobile: Bilkul Screenshot Jaisa 2-Column */
-@media (max-width: 650px) {
-    .gallery-container {
-        column-count: 2;
-        column-gap: 10px;
-        padding: 10px;
-    }
+.brand-title span {
+  font-size: 35px;
+  color: #fff2be;
+  display: inline-block;
+  position: relative;
+}
 
-    .card {
-        margin-bottom: 10px;
-        border-radius: 16px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
+.feather-icon {
+  font-size: 22px;
+  color: #29a8ff;
+  margin-left: 5px;
+  transform: rotate(-20deg);
+  text-shadow: 0 0 8px rgba(41, 168, 255, 0.9);
+}
 
-    .card.reveal.active {
-        transform: translateY(-8px);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
-    }
+.brand-subtitle {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.pray-icon {
+  font-size: 13px;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content {
+  position: relative;
+  z-index: 3;
+  padding: 0 14px;
+}
+
+/* Search Row */
+.search-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.search-bar {
+  flex: 1;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  box-shadow:
+    0 4px 18px rgba(0, 0, 0, 0.3),
+    inset 0 1px 3px rgba(255, 255, 255, 0.35);
+}
+
+.search-icon {
+  font-size: 16px;
+  color: #fff;
+  margin-right: 10px;
+}
+
+.search-bar input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.filter-circle-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  color: #fff;
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.filter-circle-btn:active {
+  transform: scale(0.92);
+}
+
+/* ================= PROMO BANNER ================= */
+.promo-banner {
+  margin-top: 15px;
+  height: 82px;
+  border-radius: 24px;
+  background: linear-gradient(95deg, rgba(255, 160, 15, 0.65) 0%, rgba(230, 130, 20, 0.48) 48%, rgba(75, 80, 130, 0.55) 100%);
+  border: 2px solid rgba(255, 218, 105, 0.9);
+  box-shadow:
+    0 0 20px rgba(255, 175, 30, 0.65),
+    inset 0 0 18px rgba(255, 225, 130, 0.45);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.promo-banner::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 95px;
+  height: 100%;
+  background: url('https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=400&auto=format&fit=crop') center/cover;
+  opacity: 0.55;
+  mask-image: linear-gradient(to right, transparent, #000 65%);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 65%);
+}
+
+.promo-left {
+  display: flex;
+  align-items: center;
+  z-index: 2;
+}
+
+.om-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd666 0%, #d47a08 85%);
+  border: 2px solid #fff3bf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  font-weight: 700;
+  color: #fff;
+  box-shadow: 0 0 14px #ffae00;
+  flex-shrink: 0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.promo-divider {
+  width: 1.5px;
+  height: 34px;
+  background: rgba(255, 235, 170, 0.65);
+  margin: 0 10px;
+}
+
+.promo-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 15.5px;
+  color: #fff7d6;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.promo-text p {
+  font-size: 10.5px;
+  color: #ffffff;
+  opacity: 0.95;
+  margin-top: 2px;
+}
+
+.promo-right {
+  z-index: 2;
+}
+
+.promo-arrow {
+  font-size: 16px;
+  color: #ffeaa0;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ================= TABS ================= */
+.tabs-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.tab-btn {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.tab-btn i {
+  font-size: 13.5px;
+}
+
+.tab-btn.active {
+  background: linear-gradient(90deg, #ffcf42 0%, #ffa613 100%);
+  color: #2b1600;
+  font-weight: 700;
+  border: 1.5px solid #fff4b8;
+  box-shadow: 0 0 18px rgba(255, 185, 20, 0.9);
+}
+
+.tab-btn.active i {
+  color: #2b1600;
+}
+
+/* ================= 2x2 GALLERY GRID ================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.gallery-card {
+  position: relative;
+  aspect-ratio: 1 / 1.04;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1.6px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.5),
+    0 0 14px rgba(160, 200, 255, 0.3);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  background: #0d1b3d;
+}
+
+.gallery-card:active {
+  transform: scale(0.97);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.58);
+  border: 1.2px solid rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 10px;
+  backdrop-filter: blur(4px);
+}
+
+.video-badge i {
+  margin-left: 2px;
+}
+
+/* ================= BOTTOM NAVIGATION ================= */
+.bottom-nav {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 28px);
+  max-width: 402px;
+  height: 64px;
+  border-radius: 34px;
+  background: rgba(40, 52, 92, 0.72);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.65),
+    inset 0 1px 3px rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 20px;
+  z-index: 100;
+}
+
+.nav-btn {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 20px;
+  width: 52px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.nav-btn.active {
+  color: #ffcc3d;
+  text-shadow: 0 0 14px rgba(255, 195, 40, 0.95);
+}
+
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  width: 28px;
+  height: 3.5px;
+  border-radius: 4px;
+  background: #ffcc3d;
+  box-shadow: 0 0 10px #ffcc3d;
 }
