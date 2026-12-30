@@ -1,143 +1,148 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The God's World</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Font for Sundar Heading -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-    
-    <style>
-        /* Header Style (The God's World) */
-        .site-header {
-            text-align: center;
-            padding: 35px 20px 20px;
-            background-color: #ffffff;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
-            animation: fadeInDown 1s ease;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The God's World - Divya Darshan</title>
 
-        .site-header h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 2.2rem;
-            color: #d97706; /* Saffron/Golden touch */
-            letter-spacing: 1.5px;
-            margin-bottom: 4px;
-            text-shadow: 0 2px 5px rgba(217, 119, 6, 0.15);
-        }
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        .site-header p {
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.9rem;
-            color: #888;
-            letter-spacing: 0.5px;
-        }
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-        /* Heading Animation */
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Mobile me heading ka size thoda chhota */
-        @media (max-width: 650px) {
-            .site-header {
-                padding: 25px 15px 15px;
-            }
-            .site-header h1 {
-                font-size: 1.6rem;
-            }
-            .site-header p {
-                font-size: 0.8rem;
-            }
-        }
-    </style>
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-    <!-- Upar Website Ka Naam -->
-    <header class="site-header">
-        <h1>The God's World</h1>
-        <p>🙏 Divya Darshan 🙏</p>
+  <div class="app-wrapper">
+    <!-- Decorative Floating Flowers Layer -->
+    <div class="ambient-bg"></div>
+
+    <!-- Top Hero Section -->
+    <header class="hero-section">
+      <!-- Left Krishna Art Image -->
+      <div class="hero-krishna-art">
+        <img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?q=80&w=900&auto=format&fit=crop" alt="Shri Krishna" />
+      </div>
+
+      <!-- Right Title & Subtitle -->
+      <div class="hero-brand">
+        <div class="moon-glow"></div>
+        <h1 class="brand-title">
+          The God's<br />
+          <span>World</span>
+          <i class="fa-solid fa-feather-pointed feather-icon"></i>
+        </h1>
+        <div class="brand-subtitle">
+          <span class="pray-icon">🙏</span>
+          <span>Divya Darshan</span>
+          <span class="pray-icon">🙏</span>
+        </div>
+      </div>
     </header>
 
-    <!-- Images Gallery -->
-    <main class="gallery-container">
-        
-        <!-- 1. God Photo -->
-        <div class="card reveal">
-            <img src="Images/God.jpg" alt="Bhagwan Photo" loading="lazy">
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Search Bar + Filter Button -->
+      <section class="search-section">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search your gallery" />
+        </div>
+        <button class="filter-circle-btn" aria-label="Filter">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+      </section>
+
+      <!-- Golden Promo Banner -->
+      <section class="promo-banner">
+        <div class="promo-left">
+          <div class="om-circle">ॐ</div>
+          <div class="promo-divider"></div>
+          <div class="promo-text">
+            <h2>Simple. Personal. Yours.</h2>
+            <p>Preview before applying your wallpaper</p>
+          </div>
+        </div>
+        <div class="promo-right">
+          <i class="fa-solid fa-chevron-right promo-arrow"></i>
+        </div>
+      </section>
+
+      <!-- Category Filter Tabs -->
+      <section class="tabs-container">
+        <button class="tab-btn active" data-filter="all">
+          <i class="fa-solid fa-border-all"></i>
+          <span>All</span>
+        </button>
+        <button class="tab-btn" data-filter="images">
+          <i class="fa-solid fa-image"></i>
+          <span>Images</span>
+        </button>
+        <button class="tab-btn" data-filter="videos">
+          <i class="fa-solid fa-play"></i>
+          <span>Videos</span>
+        </button>
+      </section>
+
+      <!-- 2x2 Gallery Grid -->
+      <section class="gallery-grid" id="galleryGrid">
+        <!-- Card 1: Shiva -->
+        <div class="gallery-card" data-type="video" data-title="Shiva Meditation">
+          <img src="https://images.unsplash.com/photo-1545389336-cf090694435e?q=80&w=700&auto=format&fit=crop" alt="Lord Shiva" />
+          <div class="video-badge">
+            <i class="fa-solid fa-play"></i>
+          </div>
         </div>
 
-        <!-- 2. Screenshot 1 -->
-        <div class="card reveal">
-            <img src="Images/Screenshot_20261224_192413.jpg" alt="" loading="lazy">
+        <!-- Card 2: Radha Krishna -->
+        <div class="gallery-card" data-type="video" data-title="Radha Krishna Flute">
+          <img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?q=80&w=700&auto=format&fit=crop" alt="Radha Krishna" />
+          <div class="video-badge">
+            <i class="fa-solid fa-play"></i>
+          </div>
         </div>
 
-        <!-- 3. Screenshot 2 -->
-        <div class="card reveal">
-            <img src="Images/Screenshot_20261224_192420.jpg" alt="" loading="lazy">
+        <!-- Card 3: Ganesha -->
+        <div class="gallery-card" data-type="image" data-title="Ganesha Aarti">
+          <img src="https://images.unsplash.com/photo-1570797197190-8e003a00c846?q=80&w=700&auto=format&fit=crop" alt="Ganesha" />
+          <div class="video-badge">
+            <i class="fa-solid fa-play"></i>
+          </div>
         </div>
 
-        <!-- 4. Screenshot 3 -->
-        <div class="card reveal">
-            <img src="Images/Screenshot_20261224_192423.jpg" alt="" loading="lazy">
+        <!-- Card 4: Golden Temple -->
+        <div class="gallery-card" data-type="video" data-title="Golden Temple Darshan">
+          <img src="https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=700&auto=format&fit=crop" alt="Temple" />
+          <div class="video-badge">
+            <i class="fa-solid fa-play"></i>
+          </div>
         </div>
-
-        <!-- 5. Screenshot 4 -->
-        <div class="card reveal">
-            <img src="Images/Screenshot_20261226_145156.jpg" alt="" loading="lazy">
-        </div>
-
-        <!-- 6. Screenshot 5 -->
-        <div class="card reveal">
-            <img src="Images/Screenshot_20261226_145203.jpg" alt="" loading="lazy">
-        </div>
-
-        <!-- 7. Screenshot 6 -->
-        <div class="card reveal">
-            <img src="Images/Screenshot_20261226_145210.jpg" alt="" loading="lazy">
-        </div>
-
-        <!-- 8. Screenshot 7 -->
-        <div class="card reveal">
-            <img src="Images/Screenshot_20261226_145218.jpg" alt="" loading="lazy">
-        </div>
-
-        <!-- 9. Screenshot 8 -->
-        <div class="card reveal">
-            <img src="Images/Screenshot_20261226_145219.jpg" alt="" loading="lazy">
-        </div>
-
+      </section>
     </main>
 
-    <!-- Scroll Animation Script -->
-    <script>
-        const cards = document.querySelectorAll('.reveal');
+    <!-- Bottom Glass Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </button>
+      <button class="nav-btn" aria-label="Images">
+        <i class="fa-regular fa-image"></i>
+      </button>
+      <button class="nav-btn" aria-label="Videos">
+        <i class="fa-solid fa-video"></i>
+      </button>
+      <button class="nav-btn" aria-label="Settings">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+    </nav>
+  </div>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                } else {
-                    entry.target.classList.remove('active');
-                }
-            });
-        }, {
-            threshold: 0.5
-        });
-
-        cards.forEach(card => observer.observe(card));
-    </script>
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
 </body>
 </html>
